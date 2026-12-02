@@ -135,7 +135,10 @@
   .uq button.m{background:transparent;color:var(--green)}
   .uq output{min-width:32px;text-align:center;font-weight:700;font-size:15px}
   .ups.ok{border-style:solid;border-color:#1f9d55;color:#1f9d55;font-weight:700;font-size:14px}
+  .allg{font-size:11px;color:var(--gold);font-weight:500;margin-top:2px}
   footer{font-size:11.5px;color:var(--muted);text-align:center;line-height:1.6;margin-top:30px}
+  footer .leg{margin:8px 0 0;font-size:11px;line-height:1.55}
+  footer .leg b{color:var(--ink)}
   .reset{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;font-size:12px;cursor:pointer;margin-top:8px}
 </style>
 </head>
@@ -190,7 +193,8 @@
 
   <footer>
     <b>SL</b> senza lattosio · <b>V</b> vegetariano · Prezzi in euro<br>
-    Allergie o intolleranze? Scrivicelo nelle note: l'elenco degli allergeni è in negozio.<br>
+    <p class="leg"><b>Allergeni</b> (Reg. UE 1169/2011): 1 glutine · 2 crostacei · 3 uova · 4 pesce · 5 arachidi · 6 soia · 7 latte · 8 frutta a guscio · 9 sedano · 10 senape · 11 sesamo · 12 solfiti · 13 lupini · 14 molluschi<br>
+    Possibili tracce di tutti gli allergeni: in caso di allergie o intolleranze chiedi al personale. Puoi anche scriverlo nelle note.</p>
     Tutto già cotto: basta scaldare. Buon anno da Pota!<br>
     Pota La Gastro · Via A. Volta 2, Prevalle (BS) · 347 189 8298<br>
     <button class="reset" id="reset" type="button">Svuota i piatti</button>
@@ -229,40 +233,40 @@ const CLOSE_ALL = new Date("2026-12-28T00:00:00+01:00");
 
 const MENU = [
   {sec:"Per la tavolata", items:[
-    {id:"vassoio", n:"Vassoio di mare", d:"per 4-6 persone, pronto da servire: 2 porzioni di insalata di mare, 2 porzioni di polpo e patate, 2 porzioni di gamberi in salsa rosa, 4 capesante gratinate, 4 gamberoni alla piastra. Presi singolarmente costerebbero 76,50", p:69, u:"vassoio", cls:"feat"},
-    {id:"box", n:"Box aperitivo", d:"34 pezzi per 4 persone: 4 mini croissant salati, 6 polpettine zucchine e scamorza, 6 mini arancini cotto e mozzarella, 4 polpettine di carne fritte, 6 crocchè di patate e parmigiano, 4 mini torte salate al salmone, 4 mini torte ai quattro formaggi. In forno 200° o friggitrice ad aria per 6-8 minuti", p:29, u:"box", cls:"box"},
-    {id:"kit", n:"Kit mezzanotte", d:"cotechino e lenticchie stufate per 4 persone. La tradizione che porta fortuna, già cotta: basta scaldare", p:25, u:"kit"},
+    {id:"vassoio", n:"Vassoio di mare", d:"per 4-6 persone, pronto da servire: 2 porzioni di insalata di mare, 2 porzioni di polpo e patate, 2 porzioni di gamberi in salsa rosa, 4 capesante gratinate, 4 gamberoni alla piastra. Presi singolarmente costerebbero 76,50", p:69, u:"vassoio", cls:"feat", a:"1 · 2 · 3 · 7 · 10 · 12 · 14"},
+    {id:"box", n:"Box aperitivo", d:"34 pezzi per 4 persone: 4 mini croissant salati, 6 polpettine zucchine e scamorza, 6 mini arancini cotto e mozzarella, 4 polpettine di carne fritte, 6 crocchè di patate e parmigiano, 4 mini torte salate al salmone, 4 mini torte ai quattro formaggi. In forno 200° o friggitrice ad aria per 6-8 minuti", p:29, u:"box", cls:"box", a:"1 · 3 · 4 · 7 · 9"},
+    {id:"kit", n:"Kit mezzanotte", d:"cotechino e lenticchie stufate per 4 persone. La tradizione che porta fortuna, già cotta: basta scaldare", p:25, u:"kit", a:"9"},
   ]},
   {sec:"Antipasti", items:[
-    {id:"insalata", n:"Insalata di mare", d:"il classico delle feste, fresca e profumata di mare", p:8, sl:1},
-    {id:"polpo", n:"Polpo e patate", d:"tenerissimo, semplice come deve essere", p:7.5, sl:1},
-    {id:"gamberi", n:"Gamberi in salsa rosa", d:"il classico delle feste di una volta", p:6.5},
-    {id:"sformatino", n:"Sformatino di zucca", d:"con fonduta calda di Parmigiano", p:6, nw:1, v:1},
-    {id:"capasanta", n:"Capasanta gratinata", d:"gratinata al forno, da scaldare pochi minuti", p:5, u:"pezzo"},
-    {id:"fritto", n:"Fritto di calamari e gamberi", d:"", p:8.5},
+    {id:"insalata", n:"Insalata di mare", d:"il classico delle feste, fresca e profumata di mare", p:8, sl:1, a:"2 · 14"},
+    {id:"polpo", n:"Polpo e patate", d:"tenerissimo, semplice come deve essere", p:7.5, sl:1, a:"14"},
+    {id:"gamberi", n:"Gamberi in salsa rosa", d:"il classico delle feste di una volta", p:6.5, a:"2 · 3 · 10 · 12"},
+    {id:"sformatino", n:"Sformatino di zucca", d:"con fonduta calda di Parmigiano", p:6, nw:1, v:1, a:"1 · 3 · 7"},
+    {id:"capasanta", n:"Capasanta gratinata", d:"gratinata al forno, da scaldare pochi minuti", p:5, u:"pezzo", a:"1 · 7 · 14"},
+    {id:"fritto", n:"Fritto di calamari e gamberi", d:"", p:8.5, a:"1 · 2 · 14"},
   ]},
   {sec:"Primi", unit:"a porzione", items:[
-    {id:"paella", n:"Paella di pesce", d:"il piatto della festa, ricca di mare", p:10},
-    {id:"gnocchi", n:"Gnocchi di patate fatti in casa", d:"con branzino in guazzetto, vongole e pomodorino", p:10, nw:1},
-    {id:"sugo", n:"Sugo allo scoglio extra", d:"ricco di mare: basta cuocere la pasta", p:8.5, sl:1},
-    {id:"lasgamberi", n:"Lasagna ai gamberi", d:"con zucchine, pesto leggero e zest di limone", p:7},
-    {id:"lasverdure", n:"Lasagna alle verdure", d:"verdure di stagione e besciamella", p:6.5, v:1},
-    {id:"lasbol", n:"Lasagna alla bolognese", d:"ragù cotto a lungo, come la domenica", p:6.5, sl:1},
-    {id:"crescotto", n:"Crespelle cotto e fontina", d:"le più amate: prosciutto cotto e fontina che fila", p:5},
+    {id:"paella", n:"Paella di pesce", d:"il piatto della festa, ricca di mare", p:10, a:"2 · 9 · 12 · 14"},
+    {id:"gnocchi", n:"Gnocchi di patate fatti in casa", d:"con branzino in guazzetto, vongole e pomodorino", p:10, nw:1, a:"1 · 3 · 4 · 12 · 14"},
+    {id:"sugo", n:"Sugo allo scoglio extra", d:"ricco di mare: basta cuocere la pasta", p:8.5, sl:1, a:"2 · 12 · 14"},
+    {id:"lasgamberi", n:"Lasagna ai gamberi", d:"con zucchine, pesto leggero e zest di limone", p:7, a:"1 · 2 · 3 · 7 · 8"},
+    {id:"lasverdure", n:"Lasagna alle verdure", d:"verdure di stagione e besciamella", p:6.5, v:1, a:"1 · 3 · 7 · 9"},
+    {id:"lasbol", n:"Lasagna alla bolognese", d:"ragù cotto a lungo, come la domenica", p:6.5, sl:1, a:"1 · 3 · 7 · 9 · 12"},
+    {id:"crescotto", n:"Crespelle cotto e fontina", d:"le più amate: prosciutto cotto e fontina che fila", p:5, a:"1 · 3 · 7"},
   ]},
   {sec:"Secondi", unit:"a porzione", items:[
-    {id:"grigliata", n:"Grigliata mista di pesce", d:"gamberone, branzino, tonno e salmone", p:22},
-    {id:"ombrina", n:"Trancio di ombrina", d:"cotto a bassa temperatura, in brodetto di pesce", p:14, nw:1},
-    {id:"gamberoni", n:"Gamberoni alla piastra", d:"4 gamberoni, semplici e saporiti", p:12.5},
-    {id:"manzoolio", n:"Manzo all'olio", d:"il piatto simbolo della tradizione bresciana", p:12, sl:1},
-    {id:"stracotto", n:"Stracotto di manzo", d:"cotto per ore, finché si scioglie in bocca", p:12},
+    {id:"grigliata", n:"Grigliata mista di pesce", d:"gamberone, branzino, tonno e salmone", p:22, a:"2 · 4"},
+    {id:"ombrina", n:"Trancio di ombrina", d:"cotto a bassa temperatura, in brodetto di pesce", p:14, nw:1, a:"4 · 12"},
+    {id:"gamberoni", n:"Gamberoni alla piastra", d:"4 gamberoni, semplici e saporiti", p:12.5, a:"2"},
+    {id:"manzoolio", n:"Manzo all'olio", d:"il piatto simbolo della tradizione bresciana", p:12, sl:1, a:"1 · 4 · 9 · 12"},
+    {id:"stracotto", n:"Stracotto di manzo", d:"cotto per ore, finché si scioglie in bocca", p:12, a:"9 · 12"},
   ]},
   {sec:"Contorni", unit:"4,50 a porzione", items:[
-    {id:"patate", n:"Patate al forno", d:"dorate e croccanti", p:4.5, v:1},
-    {id:"verdure", n:"Verdure miste arrosto", d:"le verdure di stagione al forno", p:4.5, v:1},
-    {id:"peperoni", n:"Peperoni alla capricciosa", d:"la nostra ricetta, sfiziosa e colorata", p:4.5, v:1},
-    {id:"verza", n:"Verza ripiena di magro", d:"con il ripieno di magro della tradizione bresciana", p:4.5, v:1},
-    {id:"lenticchie", n:"Lenticchie stufate", d:"quelle della fortuna, per iniziare bene l'anno", p:4.5},
+    {id:"patate", n:"Patate al forno", d:"dorate e croccanti", p:4.5, v:1, a:"senza allergeni"},
+    {id:"verdure", n:"Verdure miste arrosto", d:"le verdure di stagione al forno", p:4.5, v:1, a:"senza allergeni"},
+    {id:"peperoni", n:"Peperoni alla capricciosa", d:"la nostra ricetta, sfiziosa e colorata", p:4.5, v:1, a:"1 · 12"},
+    {id:"verza", n:"Verza ripiena di magro", d:"con il ripieno di magro della tradizione bresciana", p:4.5, v:1, a:"1 · 3 · 7"},
+    {id:"lenticchie", n:"Lenticchie stufate", d:"quelle della fortuna, per iniziare bene l'anno", p:4.5, a:"9"},
   ]},
 ];
 
@@ -311,7 +315,7 @@ function render(){
       row.innerHTML = `
         <div class="txt">
           <div class="name">${it.nw?'<span class="tag new">NOVITÀ</span>':''}${it.n}${tags}</div>
-          ${it.d ? `<div class="desc">${it.d}</div>` : ""}
+          ${it.d ? `<div class="desc">${it.d}</div>` : ""}${it.a ? `<div class="allg">${it.a==="senza allergeni"?it.a:"allergeni "+it.a}</div>` : ""}
           <div class="price">${fmtP(it.p)}${it.u==="pezzo"?' <span>al pezzo</span>':(it.u?'':unit)}</div>
         </div>
         <div class="qty">
